@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow Archive</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/archive.css">
+    
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+<!-- =========================
+     TOP NAVIGATION
+========================= -->
+
+<nav class="top-nav">
+
+    <a href="index.html">
+        <i class="fa-solid fa-house"></i>
+        Home
+    </a>
+
+    <a href="archive.html" class="active">
+        <i class="fa-solid fa-box-archive"></i>
+        Archive
+    </a>
+
+</nav>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="top-header">
+
+    <h1>📦 Task Archive</h1>
+
+    <p>
+        Review and manage your completed tasks.
+    </p>
+
+</header>
+
+
+<!-- =========================
+     FILTERS
+========================= -->
+
+<section class="archive-controls">
+
+    <div class="filter-buttons">
+
+        <button class="filter-btn active" data-filter="all">
+            All
+        </button>
+
+        <button class="filter-btn" data-filter="High">
+            High
+        </button>
+
+        <button class="filter-btn" data-filter="Medium">
+            Medium
+        </button>
+
+        <button class="filter-btn" data-filter="Low">
+            Low
+        </button>
+
+    </div>
+
+    <select id="archive-sort">
+
+        <option value="newest">
+            Newest Completed
+        </option>
+
+        <option value="oldest">
+            Oldest Completed
+        </option>
+
+    </select>
+
+</section>
+
+<!-- =========================
+     ARCHIVE TASKS
+========================= -->
+
+<main>
+
+    <div id="archive-list">
+
+        <!-- Archive cards appear here -->
+
+    </div>
+
+</main>
+
+<!-- =========================
+     FLOATING BUTTON
+========================= -->
+
+<button
+    class="floating-btn"
+    onclick="location.href='create.html'"
+    data-tooltip="Create a new task">
+
+    <i class="fa-solid fa-plus"></i>
+
+</button>
+
+<!-- =========================
+     DELETE POPUP
+========================= -->
+
+<div
+    class="delete-overlay"
+    id="delete-overlay">
+
+    <div class="delete-card">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        <h2>
+            Are you sure?
+        </h2>
+
+        <p>
+            Do you want to permanently delete this task?
+            <br>
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-actions">
+
+            <button id="cancel-delete">
+                Cancel
+            </button>
+
+            <button id="confirm-delete">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/darkmode.js"></script>
+<script type="module" src="js/archive.js"></script>
+
+</body>
+</html>

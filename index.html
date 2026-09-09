@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome Icons -->
+    <link 
+        rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+
+    <nav class="top-nav">
+
+        <a href="index.html" class="active">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="archive.html">
+            <i class="fa-solid fa-box-archive"></i>
+            Archive
+        </a>
+
+
+        
+    </nav>
+
+
+    <!-- Header -->
+
+    <header class="top-header">
+
+        <h1>TaskFlow</h1>
+
+        <p>Stay organized. Stay productive.</p>
+
+    </header>
+
+
+    <!-- Dashboard Statistics -->
+
+    <section class="dashboard">
+
+
+        <!-- Total Tasks -->
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <h3>Total</h3>
+
+            <span id="total-count">0</span>
+
+        </div>
+
+
+        <!-- Pending Tasks -->
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <h3>Pending</h3>
+
+            <span id="pending-count">0</span>
+
+        </div>
+
+
+        <!-- Completed Tasks -->
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h3>Completed</h3>
+
+            <span id="completed-count">0</span>
+
+        </div>
+
+
+        <!-- Overdue Tasks -->
+
+        <div class="stat-card status-card overdue-card">
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            <h3>Overdue</h3>
+
+            <span id="overdue-count">0</span>
+
+        </div>
+
+
+        <!-- Today's Tasks -->
+
+        <div class="stat-card status-card today-card">
+
+            <i class="fa-solid fa-calendar-day"></i>
+
+            <h3>Due Today</h3>
+
+            <span id="today-count">0</span>
+
+        </div>
+
+
+        <!-- Upcoming Tasks -->
+
+        <div class="stat-card status-card upcoming-card">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <h3>Upcoming</h3>
+
+            <span id="upcoming-count">0</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- Search -->
+
+    <section class="search-container">
+
+        <div class="search-section">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search tasks..."
+                autocomplete="off"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- Task Area -->
+
+    <main>
+
+        <div id="todo-list">
+            <!-- Tasks appear here from app.js -->
+        </div>
+
+    </main>
+
+
+    <!-- Floating Add Button -->
+
+    <button
+        class="floating-btn"
+        data-tooltip="Create a new task"
+        onclick="location.href='create.html'"
+    >
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+
+    <!-- Dark Mode Floating Button -->
+
+    <button
+        id="darkBtn"
+        class="dark-mode-btn"
+    >
+        🌙
+    </button>
+
+
+    <!-- JavaScript -->
+
+    <script src="js/darkmode.js"></script>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

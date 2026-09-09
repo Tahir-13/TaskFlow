@@ -1,0 +1,539 @@
+/* =========================
+   PAGE CONTAINER
+========================= */
+
+.page-container{
+
+    padding:20px 25px 100px;
+
+}
+
+
+/* =========================
+   ARCHIVE LIST
+========================= */
+
+#archive-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+
+
+/* =========================
+   ARCHIVE CARD
+========================= */
+
+
+.archive-card{
+
+    background:white;
+
+    margin:0;
+
+    padding:28px;
+
+    border-radius:22px;
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+
+}
+
+
+
+.archive-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.archive-card h2{
+
+    color:var(--purple);
+
+    margin-bottom:12px;
+
+}
+
+
+
+.archive-card p{
+
+    color:var(--gray);
+
+    line-height:1.6;
+
+    margin:10px 0;
+
+}
+
+
+
+.archive-card strong{
+
+    color:var(--black);
+
+}
+
+
+
+
+
+/* =========================
+   COMPLETED BADGE
+========================= */
+
+
+.completed-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    background:#DCFCE7;
+
+    color:#16A34A;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    margin:10px 0 20px;
+
+}
+
+
+
+/* =========================
+   FILTER + SORT
+========================= */
+
+
+.archive-controls{
+
+    padding:0 25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:20px;
+
+    margin-bottom:25px;
+
+    gap:15px;
+
+}
+
+
+
+.filter-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+
+.filter-btn{
+
+    border:none;
+
+    background:white;
+
+    padding:10px 18px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+
+}
+
+
+
+.filter-btn:hover{
+
+    color:var(--purple);
+
+}
+
+
+
+.filter-btn.active{
+
+    background:var(--gradient);
+
+    color:white;
+
+}
+
+
+
+#archive-sort{
+
+    border:none;
+
+    padding:12px 18px;
+
+    border-radius:15px;
+
+    background:white;
+
+    box-shadow:var(--shadow);
+
+    cursor:pointer;
+
+}
+
+
+
+/* =========================
+   ARCHIVE BUTTONS
+========================= */
+
+
+.archive-buttons{
+
+    margin-top:20px;
+
+}
+
+
+
+.archive-buttons button{
+
+    border:none;
+
+    padding:10px 15px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    margin-right:10px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+.archive-buttons button:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+
+.restore-btn{
+
+    background:#E0E7FF;
+
+    color:#4338CA;
+
+}
+
+
+
+.permanent-delete-btn{
+
+    background:#FEE2E2;
+
+    color:#DC2626;
+
+}
+
+
+
+/* =========================
+   DELETE POPUP
+========================= */
+
+
+.delete-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+    backdrop-filter:blur(5px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+
+}
+
+
+
+.delete-overlay.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+
+
+.delete-card{
+
+    background:white;
+
+    width:350px;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+
+    transform:scale(.8);
+
+    transition:.3s;
+
+}
+
+
+
+.delete-overlay.active .delete-card{
+
+    transform:scale(1);
+
+}
+
+
+
+.delete-card i{
+
+    font-size:45px;
+
+    color:#EF4444;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.delete-card h2{
+
+    margin-bottom:10px;
+
+}
+
+
+
+.delete-card p{
+
+    color:var(--gray);
+
+    line-height:1.5;
+
+}
+
+
+
+/* =========================
+   DELETE ACTIONS
+========================= */
+
+
+.delete-actions{
+
+    margin-top:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+}
+
+
+
+.delete-actions button{
+
+    border:none;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}
+
+
+
+#cancel-delete{
+
+    background:#E5E7EB;
+
+    color:#374151;
+
+}
+
+
+
+#confirm-delete{
+
+    background:#EF4444;
+
+    color:white;
+
+}
+
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+
+.empty{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+
+}
+
+
+
+.empty h3{
+
+    color:var(--purple);
+
+}
+
+
+
+.empty p{
+
+    color:var(--gray);
+
+    margin-top:8px;
+
+}
+
+
+
+/* =========================
+   MOBILE
+========================= */
+
+
+@media(max-width:700px){
+
+
+    .page-container{
+
+        padding:15px 15px 90px;
+
+    }
+
+
+    .archive-controls{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+        padding:0;
+
+    }
+
+
+    .filter-buttons{
+
+        overflow-x:auto;
+
+    }
+
+
+    .archive-card{
+
+        padding:20px;
+
+    }
+
+
+    .archive-buttons{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+
+    .archive-buttons button{
+
+        width:100%;
+
+        margin-right:0;
+
+    }
+
+
+    .delete-card{
+
+        width:90%;
+
+    }
+
+}

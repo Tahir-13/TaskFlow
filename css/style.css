@@ -1,0 +1,855 @@
+/* =========================
+   GLOBAL DESIGN SYSTEM
+========================= */
+
+:root {
+
+    --purple: #7B61FF;
+    --blue: #00C4FF;
+
+    --gradient: linear-gradient(
+        135deg,
+        #00C4FF,
+        #7B61FF
+    );
+
+    --black: #1F1F1F;
+    --background: #F8F9FC;
+    --white: #FFFFFF;
+    --gray: #6B7280;
+
+    --green: #22C55E;
+    --red: #EF4444;
+
+    --shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   DARK MODE VARIABLES
+========================= */
+
+body.dark {
+
+    --black: #F9FAFB;
+    --background: #111827;
+    --white: #1F2937;
+    --gray: #D1D5DB;
+
+}
+
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: var(--background);
+
+    color: var(--black);
+
+    min-height: 100vh;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
+}
+
+
+/* =========================
+   TOP NAVIGATION
+========================= */
+
+.top-nav {
+
+    background: var(--white);
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 60px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+}
+
+
+.top-nav a {
+
+    text-decoration: none;
+
+    color: var(--gray);
+
+    font-weight: 600;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    transition: 0.3s;
+
+}
+
+
+.top-nav a:hover {
+
+    color: var(--purple);
+
+}
+
+
+.top-nav .active {
+
+    color: var(--purple);
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.top-header {
+
+    padding: 45px 25px 30px;
+
+    text-align: center;
+
+}
+
+
+.top-header h1 {
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    background: var(--gradient);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+
+.top-header p {
+
+    margin-top: 10px;
+
+    color: var(--gray);
+
+    font-size: 17px;
+
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+    padding: 0 25px;
+
+}
+
+
+/* =========================
+   STAT CARDS
+========================= */
+
+.stat-card {
+
+    background: var(--white);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+.stat-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.10);
+
+}
+
+
+.stat-card i {
+
+    font-size: 28px;
+
+    color: var(--purple);
+
+}
+
+
+.stat-card h3 {
+
+    margin-top: 10px;
+
+    font-size: 15px;
+
+    color: var(--black);
+
+}
+
+
+.stat-card span {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+    color: var(--black);
+
+}
+
+
+/* =========================
+   SMART STATUS CARDS
+========================= */
+
+
+/* Overdue */
+
+.overdue-card i {
+
+    color: var(--red);
+
+}
+
+
+/* Due Today */
+
+.today-card i {
+
+    color: #D97706;
+
+}
+
+
+/* Upcoming */
+
+.upcoming-card i {
+
+    color: #2563EB;
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-container {
+
+    position: relative;
+
+}
+
+
+.search-section {
+
+    margin: 35px 25px;
+
+    background: var(--white);
+
+    padding: 16px 20px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.search-section i {
+
+    color: var(--purple);
+
+}
+
+
+.search-section input {
+
+    border: none;
+
+    outline: none;
+
+    width: 100%;
+
+    font-size: 16px;
+
+    background: transparent;
+
+    color: var(--black);
+
+}
+
+
+.search-section input::placeholder {
+
+    color: var(--gray);
+
+}
+
+
+/* =========================
+   SEARCH SUGGESTIONS
+========================= */
+
+#suggestions-box {
+
+    position: absolute;
+
+    top: 75px;
+
+    left: 25px;
+
+    right: 25px;
+
+    background: var(--white);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.15);
+
+    overflow: hidden;
+
+    display: none;
+
+    z-index: 1000;
+
+}
+
+
+.suggestion-item {
+
+    padding: 12px 15px;
+
+    cursor: pointer;
+
+    color: var(--black);
+
+    transition: 0.2s;
+
+}
+
+
+.suggestion-item:hover {
+
+    background: var(--background);
+
+}
+
+
+/* =========================
+   TASK CARDS
+========================= */
+
+.task-card {
+
+    background: var(--white);
+
+    margin: 20px 25px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+.task-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.10);
+
+}
+
+
+.task-card h2 {
+
+    color: var(--purple);
+
+    margin-bottom: 12px;
+
+}
+
+
+.task-card p {
+
+    color: var(--gray);
+
+    margin-bottom: 8px;
+
+}
+
+
+.task-card strong {
+
+    color: var(--black);
+
+}
+
+
+/* =========================
+   TASK STATUS
+========================= */
+
+.task-status {
+
+    display: inline-block;
+
+    padding: 5px 11px;
+
+    margin-bottom: 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* Overdue */
+
+.task-status.overdue {
+
+    color: #DC2626;
+
+    background: #FEF2F2;
+
+}
+
+
+/* Due Today */
+
+.task-status.today {
+
+    color: #D97706;
+
+    background: #FFFBEB;
+
+}
+
+
+/* Upcoming */
+
+.task-status.upcoming {
+
+    color: #2563EB;
+
+    background: #EFF6FF;
+
+}
+
+
+/* No Date */
+
+.task-status.no-date {
+
+    color: var(--gray);
+
+    background: var(--background);
+
+}
+
+
+/* =========================
+   TASK BUTTONS
+========================= */
+
+.task-buttons {
+
+    margin-top: 18px;
+
+}
+
+
+.task-buttons button {
+
+    border: none;
+
+    padding: 10px 15px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    margin-right: 8px;
+
+    transition: 0.3s;
+
+}
+
+
+.task-buttons button:hover {
+
+    transform: scale(1.05);
+
+}
+
+
+.edit-btn {
+
+    background: #E0E7FF;
+
+}
+
+
+.delete-btn {
+
+    background: #FEE2E2;
+
+}
+
+
+.complete-btn {
+
+    background: #DCFCE7;
+
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty {
+
+    background: var(--white);
+
+    margin: 30px 25px;
+
+    padding: 45px 25px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.empty h3 {
+
+    color: var(--black);
+
+    margin-bottom: 8px;
+
+}
+
+
+.empty p {
+
+    color: var(--gray);
+
+}
+
+
+/* =========================
+   FLOATING ADD BUTTON
+========================= */
+
+.floating-btn {
+
+    position: fixed;
+
+    right: 30px;
+
+    bottom: 30px;
+
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: var(--gradient);
+
+    color: white;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 30px rgba(123, 97, 255, 0.45);
+
+    transition: 0.3s;
+
+}
+
+
+.floating-btn:hover {
+
+    transform: scale(1.1);
+
+}
+
+
+/* =========================
+   DARK MODE BUTTON
+========================= */
+
+.dark-mode-btn {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    left: 25px;
+
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: #222;
+
+    color: white;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.3);
+
+    transition: 0.3s;
+
+}
+
+
+.dark-mode-btn:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+/* =========================
+   MOBILE DASHBOARD
+========================= */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard {
+
+        grid-template-columns: 1fr;
+
+        padding: 0 15px;
+
+    }
+
+
+    .top-header {
+
+        padding:
+            35px 20px 25px;
+
+    }
+
+
+    .top-header h1 {
+
+        font-size: 34px;
+
+    }
+
+
+    .top-header p {
+
+        font-size: 15px;
+
+    }
+
+
+    .top-nav {
+
+        gap: 30px;
+
+    }
+
+
+    .search-section {
+
+        margin:
+            25px 15px;
+
+    }
+
+
+    .task-card {
+
+        margin:
+            15px;
+
+        padding:
+            20px;
+
+    }
+
+
+    .floating-btn {
+
+        width: 60px;
+
+        height: 60px;
+
+        right: 20px;
+
+        bottom: 20px;
+
+        font-size: 25px;
+
+    }
+
+
+    .dark-mode-btn {
+
+        width: 50px;
+
+        height: 50px;
+
+        left: 20px;
+
+        bottom: 20px;
+
+    }
+
+}
+
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 400px) {
+
+    .top-nav {
+
+        gap: 20px;
+
+        padding: 15px;
+
+    }
+
+
+    .stat-card {
+
+        padding: 20px;
+
+    }
+
+
+    .task-buttons {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+
+    }
+
+
+    .task-buttons button {
+
+        margin-right: 0;
+
+    }
+
+}

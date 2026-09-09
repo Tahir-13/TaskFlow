@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task</title>
+
+    <link rel="stylesheet" href="css/create.css">
+    
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="form-card">
+
+            <h1>Create New Task</h1>
+            <p>Add a new task and stay on top of your goals.</p>
+
+            <form id="taskForm">
+
+                <div class="input-group">
+                    <label>Task Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Enter task title"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea
+                        id="description"
+                        rows="4"
+                        placeholder="Describe your task"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Goal</label>
+                    <input
+                        type="text"
+                        id="goal"
+                        placeholder="What do you want to achieve?">
+                </div>
+
+                <div class="row">
+
+                    <div class="input-group">
+                        <label>Due Date</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Due Time</label>
+                        <input type="time" id="time">
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+                    <label>Priority</label>
+
+                    <select id="priority">
+
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+
+                    </select>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button type="submit" class="save-btn">
+                        Save Task
+                    </button>
+
+                    <a href="index.html" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+        <script src="js/darkmode.js"></script>
+
+        <script type="module" src="js/create.js"></script>
+
+</body>
+</html>
