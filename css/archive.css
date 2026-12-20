@@ -537,3 +537,69 @@
     }
 
 }
+
+/* =========================
+DARK MODE ARCHIVE
+========================= */
+
+body.dark .archive-card {
+background: #1F2937;
+color: #F9FAFB;
+}
+
+body.dark .archive-card p {
+color: #D1D5DB;
+}
+
+body.dark .archive-card strong {
+color: #F9FAFB;
+}
+
+/* =========================
+DARK MODE FILTERS
+========================= */
+
+body.dark .filter-btn {
+background: #1F2937;
+color: #F9FAFB;
+}
+
+body.dark .filter-btn:hover {
+color: #00C4FF;
+}
+
+body.dark #archive-sort {
+background: #1F2937;
+color: #F9FAFB;
+}
+
+/* =========================
+DARK MODE EMPTY STATE
+========================= */
+
+body.dark .empty {
+background: #1F2937;
+color: #F9FAFB;
+}
+
+body.dark .empty p {
+color: #D1D5DB;
+}
+
+/* =========================
+DARK MODE DELETE POPUP
+========================= */
+
+body.dark .delete-card {
+background: #1F2937;
+color: #F9FAFB;
+}
+
+body.dark .delete-card p {
+color: #D1D5DB;
+}
+
+body.dark #cancel-delete {
+background: #374151;
+color: #F9FAFB;
+}

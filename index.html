@@ -10,6 +10,8 @@
     <title>TaskFlow</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/calendar.css">
 
     <!-- Font Awesome Icons -->
     <link 
@@ -21,23 +23,933 @@
 
 <body>
 
+    <!-- Floating Sidebar Tab -->
+<button
+    id="sidebarToggle"
+    class="sidebar-toggle"
+    aria-label="Open sidebar"
+    aria-expanded="false"
+>
+    <i class="fa-solid fa-book-open"></i>
+</button>
+
+<!-- Floating Sidebar -->
+<aside id="taskflowSidebar" class="taskflow-sidebar">
+
+    <div class="sidebar-header">
+        <h2>TaskFlow</h2>
+
+        <button
+            id="sidebarClose"
+            class="sidebar-close"
+            aria-label="Close sidebar"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="sidebar-heading">TASK MANAGEMENT</p>
+
+        <a href="index.html" class="sidebar-link">
+            <i class="fa-solid fa-list-check"></i>
+            My Tasks
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="calendar">
+            <i class="fa-solid fa-calendar-days"></i>
+            Calendar
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="categories">
+            <i class="fa-solid fa-folder"></i>
+            Categories
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="important">
+            <i class="fa-solid fa-star"></i>
+            Important Tasks
+        </a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="sidebar-heading">PRODUCTIVITY</p>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="goals">
+            <i class="fa-solid fa-bullseye"></i>
+                <span>Goals</span>
+
+                <span class="sidebar-advert">
+                    <span class="sidebar-advert-track">
+                        COMING SOON • COMING SOON •
+                    </span>
+                </span>
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="focus">
+            <i class="fa-solid fa-stopwatch"></i>
+            Focus Timer
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="statistics">
+            <i class="fa-solid fa-chart-column"></i>
+            Statistics
+        </a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="sidebar-heading">ACCOUNT & PREFERENCES</p>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="profile">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="settings">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="notifications">
+            <i class="fa-solid fa-bell"></i>
+            Notifications
+        </a>
+    </div>
+
+</aside>
+
+
+<!-- Calendar Overlay -->
+<div id="calendarOverlay" class="calendar-overlay">
+
+    <!-- Calendar Panel -->
+    <div class="calendar-panel">
+
+        <!-- Calendar Header -->
+        <div class="calendar-header">
+
+            <div>
+                <h2>Calendar</h2>
+                <p>Keep track of your schedule</p>
+            </div>
+
+            <button id="calendarClose" class="calendar-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <!-- Calendar Navigation -->
+        <div class="calendar-navigation">
+
+            <button id="prevMonth">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <h3 id="calendarMonth">November 2026</h3>
+
+            <button id="nextMonth">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <!-- Calendar Days -->
+        <div class="calendar-weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+        </div>
+
+        <!-- Calendar Dates -->
+        <div id="calendarDays" class="calendar-days">
+        </div>
+
+        
+<div id="selectedDateTasks" class="selected-date-tasks">
+    
+<div class="selected-date-header">
+    <h3 id="selectedDateHeading">Select a date to view its tasks</h3>
+    <button id="closeSelectedTasks" class="close-selected-tasks" aria-label="Close tasks">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+</div>
+
+    <div id="selectedDateTaskCards"></div>
+</div>
+
+
+    </div>
+
+</div>
+
+
+<!-- Categories Overlay -->
+<div id="categoriesOverlay" class="categories-overlay">
+
+    <div class="categories-panel">
+
+        <!-- Categories Header -->
+        <div class="categories-header">
+            <div>
+                <h2>Categories</h2>
+                <p>Organize your tasks by category</p>
+            </div>
+
+            <button id="categoriesClose" class="categories-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Category List -->
+        <div id="categoryList" class="category-list">
+
+            <button class="category-option" data-category="School">
+                📚 School
+            </button>
+
+            <button class="category-option" data-category="Coding">
+                💻 Coding
+            </button>
+
+            <button class="category-option" data-category="Personal">
+                🏠 Personal
+            </button>
+
+            <button class="category-option" data-category="Projects">
+                🎯 Projects
+            </button>
+
+            <button class="category-option" data-category="Exercise">
+                🏃 Exercise
+            </button>
+
+            <button class="category-option" data-category="Meditation">
+                🧘 Meditation
+            </button>
+
+            <button class="category-option" data-category="Study / Research">
+                🔬 Study / Research
+            </button>
+
+            <button class="category-option" data-category="General">
+                📌 General
+            </button>
+
+        </div>
+
+        <!-- Selected Category Tasks -->
+        <div id="categoryTasks" class="category-tasks">
+            <h3>Select a category to view its tasks</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Important Tasks Overlay -->
+<div id="importantOverlay" class="calendar-overlay">
+
+    <div class="calendar-panel">
+
+        <div class="categories-header">
+            <div>
+                <h2>⭐ Important Tasks</h2>
+                <p>Your most important tasks in one place</p>
+            </div>
+
+            <button id="importantClose" class="categories-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="importantTasksList">
+            <h3>Your important tasks will appear here.</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Goals Coming Soon Overlay -->
+<div id="goalsOverlay" class="calendar-overlay">
+
+    <div class="calendar-panel">
+
+        <div class="categories-header">
+            <div>
+                <h2>🎯 Goals</h2>
+                <p>Something exciting is on the way!</p>
+            </div>
+
+            <button id="goalsClose" class="categories-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="goals-coming-soon">
+
+            <div class="goals-icon">🎯</div>
+
+            <h2>Big plans start with small steps.</h2>
+
+            <p>
+                We're working on a better way to set goals,
+                track your progress and celebrate your achievements.
+            </p>
+
+            <div class="goals-features">
+
+                <div>🎯 Personal goal tracking</div>
+
+                <div>📊 Automatic progress updates</div>
+
+                <div>🚀 Goal-linked tasks</div>
+
+            </div>
+
+            <span class="coming-soon-badge">
+                COMING SOON
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FOCUS TIMER OVERLAY
+========================= -->
+
+<div id="focusOverlay" class="calendar-overlay">
+    <div class="calendar-panel">
+
+        <div class="categories-header">
+            <div>
+                <h2>⏱️ Focus Timer</h2>
+                <p>Stay focused and make every minute count</p>
+            </div>
+
+            <button id="focusClose" class="categories-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="focus-timer-content">
+
+            <!-- Timer Modes -->
+            <div class="focus-modes">
+                <button class="focus-mode active" data-mode="25">
+                    25 / 5
+                </button>
+
+                <button class="focus-mode" data-mode="50">
+                    50 / 10
+                </button>
+
+                <button class="focus-mode" data-mode="90">
+                    90 / 15
+                </button>
+
+                <button class="focus-mode" data-mode="custom">
+                    Custom
+                </button>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="focus-timer-display">
+                <h1 id="focusTimerDisplay">25:00</h1>
+                <p id="focusTimerLabel">Focus Session</p>
+            </div>
+
+            <!-- SELECT TASK -->
+<div class="focus-task-selection">
+    <label for="focusTaskSelect">📌 What are you working on?</label>
+
+    <select id="focusTaskSelect">
+        <option value="">No task selected</option>
+    </select>
+
+    <p id="focusSelectedTask">No task linked to this session.</p>
+</div>
+
+            <!-- Custom Durations -->
+            <div class="focus-custom-settings">
+                <div>
+                    <label for="focusDuration">Focus duration (minutes)</label>
+                    <input type="number" id="focusDuration" min="1" max="180" value="25">
+                </div>
+
+                <div>
+                    <label for="breakDuration">Break duration (minutes)</label>
+                    <input type="number" id="breakDuration" min="1" max="60" value="5">
+                </div>
+            </div>
+
+            <!-- Timer Controls -->
+            <div class="focus-controls">
+                <button id="focusStart">Start</button>
+                <button id="focusPause">Pause</button>
+                <button id="focusReset">Reset</button>
+            </div>
+
+
+<!-- Automatic Break Setting -->
+<div class="focus-extra-controls">
+
+    <label>
+        <input type="checkbox" id="focusAutoBreak" checked>
+        Automatically start breaks
+    </label>
+
+    <button id="focusSoundToggle" type="button">
+        🔊 Sound On
+    </button>
+
+</div>
+
+
+<!-- Deep Focus Mode -->
+<div class="focus-deep-mode">
+
+    <label>
+        <input type="checkbox" id="focusDeepMode">
+        🧠 Enable Deep Focus Mode
+    </label>
+
+    <p>
+        Prevent accidental pauses and resets during focus sessions.
+    </p>
+
+    <button id="focusEndSession" type="button" hidden>
+        End Focus Session
+    </button>
+
+</div>
+
+
+
+
+            <!-- Quick Notes -->
+            <div class="focus-quick-notes">
+                <h3>📝 Quick Notes</h3>
+                <p>Write down thoughts or reminders while you focus.</p>
+
+                <textarea
+                    id="focusQuickNotes"
+                    placeholder="Write your notes here..."
+                    rows="5"
+                ></textarea>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- =========================
+     STATISTICS OVERLAY
+========================= -->
+
+<div id="statisticsOverlay" class="calendar-overlay">
+
+    <div class="calendar-panel">
+
+        <!-- Statistics Header -->
+        <div class="categories-header">
+            <div>
+                <h2>📊 Statistics</h2>
+                <p>Understand your productivity and progress</p>
+            </div>
+
+            <button id="statisticsClose" class="categories-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="statistics-content">
+
+            <!-- Time Period -->
+            <div class="statistics-periods">
+                <button class="statistics-period active" data-period="week">
+                    This Week
+                </button>
+
+                <button class="statistics-period" data-period="month">
+                    This Month
+                </button>
+
+                <button class="statistics-period" data-period="year">
+                    This Year
+                </button>
+            </div>
+
+            <!-- Overview Cards -->
+            <div class="statistics-overview">
+
+                <div class="statistics-card">
+                    <i class="fa-solid fa-list-check"></i>
+                    <h3>Total Tasks</h3>
+                    <span id="statsTotal">0</span>
+                </div>
+
+                <div class="statistics-card">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>Completed</h3>
+                    <span id="statsCompleted">0</span>
+                </div>
+
+                <div class="statistics-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>Pending</h3>
+                    <span id="statsPending">0</span>
+                </div>
+
+                <div class="statistics-card">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <h3>Overdue</h3>
+                    <span id="statsOverdue">0</span>
+                </div>
+
+            </div>
+
+            <!-- Completion Rate -->
+            <div class="statistics-section">
+
+                <h3>Completion Rate</h3>
+
+                <div class="statistics-completion">
+                    <div class="completion-circle">
+                        <span id="statsCompletionRate">0%</span>
+                    </div>
+
+                    <p id="statsCompletionText">
+                        Complete tasks to see your completion rate.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Productivity Chart -->
+            <div class="statistics-section">
+
+                <h3>Productivity Overview</h3>
+
+                <p>Tasks completed over time</p>
+
+                <div id="statisticsChart" class="statistics-chart">
+                </div>
+
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="statistics-section">
+
+                <h3>Category Breakdown</h3>
+
+                <p>See how your tasks are distributed.</p>
+
+                <div id="statisticsCategories">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     PROFILE OVERLAY
+========================= -->
+
+<div id="profileOverlay" class="calendar-overlay">
+
+    <div class="calendar-panel">
+
+        <!-- Profile Header -->
+        <div class="categories-header">
+            <div>
+                <h2>👤 My Profile</h2>
+                <p>Manage your personal information</p>
+            </div>
+
+            <button id="profileClose" class="categories-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="profile-content">
+
+            <!-- Profile Avatar -->
+            <div class="profile-identity">
+
+                <div id="profileAvatar" class="profile-avatar">
+                    JD
+                </div>
+
+                <h2 id="profileName">Loading...</h2>
+
+                <p id="profileEmail">Loading...</p>
+
+                <span id="profileStatus" class="profile-status">
+                    Checking account...
+                </span>
+
+            </div>
+
+            <!-- Account Information -->
+            <div class="profile-section">
+
+                <h3>Account Information</h3>
+
+                <div class="profile-info-row">
+                    <span>Full Name</span>
+                    <strong id="profileFullName">Loading...</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>Email Address</span>
+                    <strong id="profileEmailInfo">Loading...</strong>
+                </div>
+
+                <div class="profile-info-row">
+                    <span>Account Status</span>
+                    <strong id="profileAccountStatus">Loading...</strong>
+                </div>
+
+            </div>
+
+            <!-- Edit Profile -->
+            <div class="profile-section">
+
+                <h3>Personal Information</h3>
+
+                <label for="profileNameInput">
+                    Display Name
+                </label>
+
+                <input
+                    type="text"
+                    id="profileNameInput"
+                    placeholder="Enter your display name"
+                >
+
+                <button id="profileSave" class="profile-save-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     SETTINGS OVERLAY
+========================= -->
+
+<div id="settingsOverlay" class="calendar-overlay">
+
+    <div class="calendar-panel">
+
+        <!-- Settings Header -->
+        <div class="categories-header">
+
+            <div>
+                <h2>⚙️ Settings</h2>
+                <p>Customise your TaskFlow experience</p>
+            </div>
+
+            <button id="settingsClose" class="categories-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="settings-content">
+
+            <!-- Appearance -->
+            <div class="settings-section">
+
+                <h3><i class="fa-solid fa-palette"></i> Appearance</h3>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Theme</strong>
+                        <p>Choose your preferred appearance.</p>
+                    </div>
+
+                    <span id="settingsThemeValue">Light</span>
+                </div>
+
+            </div>
+
+
+            <!-- Task Preferences -->
+            <div class="settings-section">
+
+                <h3><i class="fa-solid fa-list-check"></i> Task Preferences</h3>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Default Priority</strong>
+                        <p>Priority for newly created tasks.</p>
+                    </div>
+
+                    <select id="defaultPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Week Starts On</strong>
+                        <p>Choose the first day of your week.</p>
+                    </div>
+
+                    <select id="weekStart">
+                        <option value="Monday" selected>Monday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- Notifications -->
+            <div class="settings-section">
+
+                <h3><i class="fa-solid fa-bell"></i> Notifications</h3>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Task Reminders</strong>
+                        <p>Receive reminders about upcoming tasks.</p>
+                    </div>
+
+                    <input type="checkbox" id="taskReminders">
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Reminder Timing</strong>
+                        <p>How early should reminders appear?</p>
+                    </div>
+
+                    <select id="reminderTiming">
+                        <option value="5">5 minutes before</option>
+                        <option value="15" selected>15 minutes before</option>
+                        <option value="30">30 minutes before</option>
+                        <option value="60">1 hour before</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- Data & Storage -->
+            <div class="settings-section">
+
+                <h3><i class="fa-solid fa-database"></i> Data & Storage</h3>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Cloud Connection</strong>
+                        <p id="cloudSyncDetails">
+                            Checking whether TaskFlow can reach Firebase.
+                        </p>
+                    </div>
+
+                    <span id="cloudSyncStatus" class="settings-status">
+                        Checking...
+                    </span>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Storage Information</strong>
+                        <p>
+                            Saved on this device: active tasks,
+                            archived tasks and notifications.
+                        </p>
+                    </div>
+
+                    <span id="storageInfo">Loading...</span>
+                </div>
+
+                <div class="settings-item settings-backup-item">
+                    <div>
+                        <strong>Backup Your Data</strong>
+                        <p>
+                            Download a JSON backup containing
+                            your available cloud and local TaskFlow data.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="backupExportButton"
+                        class="settings-action-btn"
+                    >
+                        Download Backup
+                    </button>
+                </div>
+
+                <p
+                    id="backupStatus"
+                    class="settings-feedback"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+
+            <!-- About TaskFlow -->
+            <div class="settings-section">
+
+                <h3><i class="fa-solid fa-circle-info"></i> About TaskFlow</h3>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Application</strong>
+                        <p>Stay organized. Stay productive.</p>
+                    </div>
+
+                    <span>TaskFlow</span>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>What TaskFlow Does</strong>
+                        <p>
+                            Organise tasks, track deadlines,
+                            plan your calendar and focus on your work.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Key Features</strong>
+                        <p>
+                            Task management, categories, calendar,
+                            reminders, focus timer and statistics.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <strong>Version</strong>
+                        <p>Current application version.</p>
+                    </div>
+
+                    <span>1.0</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     NOTIFICATIONS OVERLAY
+========================= -->
+
+<div id="notificationsOverlay" class="calendar-overlay">
+
+    <div class="calendar-panel">
+
+        <!-- Notifications Header -->
+        <div class="categories-header">
+
+            <div>
+                <h2>
+                    <i class="fa-solid fa-bell"></i>
+                    Notifications
+                </h2>
+                <p id="notificationSubtitle">Stay updated with your tasks</p>
+            </div>
+
+            <button id="notificationsClose" class="categories-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <!-- Notification Actions -->
+        <div class="notification-actions">
+
+            <span id="unreadCount">0 unread</span>
+
+            <button id="markAllRead">
+                Mark all as read
+            </button>
+
+        </div>
+
+        <!-- Notifications List -->
+        <div id="notificationsList">
+
+            <div id="notificationsEmpty">
+                <i class="fa-regular fa-bell-slash"></i>
+                <h3>No notifications yet</h3>
+                <p>Your task reminders will appear here.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
     <!-- Top Navigation -->
 
     <nav class="top-nav">
 
-        <a href="index.html" class="active">
-            <i class="fa-solid fa-house"></i>
-            Home
-        </a>
 
-        <a href="archive.html">
-            <i class="fa-solid fa-box-archive"></i>
-            Archive
-        </a>
+<div class="nav-links">
+
+    <a href="index.html" class="active">
+        <i class="fa-solid fa-house"></i>
+        Home
+    </a>
+
+    <a href="archive.html">
+        <i class="fa-solid fa-box-archive"></i>
+        Archive
+    </a>
+
+</div>
+
+<button id="logoutBtn" class="logout-btn">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</button>
 
 
-        
-    </nav>
+</nav>
+
 
 
     <!-- Header -->
@@ -57,8 +969,8 @@
 
 
         <!-- Total Tasks -->
+            <div class="stat-card" id="total-card">
 
-        <div class="stat-card">
 
             <i class="fa-solid fa-list-check"></i>
 
@@ -70,8 +982,7 @@
 
 
         <!-- Pending Tasks -->
-
-        <div class="stat-card">
+            <div class="stat-card" id="pending-card">
 
             <i class="fa-solid fa-clock"></i>
 
@@ -82,9 +993,9 @@
         </div>
 
 
-        <!-- Completed Tasks -->
+       <!-- Completed Tasks -->
+            <div class="stat-card" id="completed-card">
 
-        <div class="stat-card">
 
             <i class="fa-solid fa-circle-check"></i>
 
@@ -96,9 +1007,7 @@
 
 
         <!-- Overdue Tasks -->
-
-        <div class="stat-card status-card overdue-card">
-
+            <div class="stat-card status-card overdue-card" id="overdue-card">
             <i class="fa-solid fa-circle-exclamation"></i>
 
             <h3>Overdue</h3>
@@ -109,8 +1018,7 @@
 
 
         <!-- Today's Tasks -->
-
-        <div class="stat-card status-card today-card">
+            <div class="stat-card status-card today-card" id="today-card">
 
             <i class="fa-solid fa-calendar-day"></i>
 
@@ -122,8 +1030,7 @@
 
 
         <!-- Upcoming Tasks -->
-
-        <div class="stat-card status-card upcoming-card">
+            <div class="stat-card status-card upcoming-card" id="upcoming-card">
 
             <i class="fa-solid fa-calendar-days"></i>
 
@@ -193,6 +1100,16 @@
     <script src="js/darkmode.js"></script>
 
     <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/logout.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/important.js"></script>
+    <script src="js/focus.js"></script>
+    <script src="js/statistics.js"></script>
+    <script type="module" src="js/profile.js"></script>
+    <script type="module" src="js/settings.js"></script>
+    <script type="module" src="js/notifications.js"></script>
 </body>
 
 </html>

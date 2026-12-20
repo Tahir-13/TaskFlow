@@ -1,0 +1,26 @@
+
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# Firebase private credentials
+*-firebase-adminsdk-*.json
+serviceAccountKey.json
+
+# Dependencies and local cache
+node_modules/
+.firebase/
+
+# Debug logs
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Personal backups
+TaskFlow-Backup-*.json
+*personal-backup*.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

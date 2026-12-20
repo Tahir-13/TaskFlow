@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/archive.css">
+    <link rel="stylesheet" href="css/sidebar.css">
     
 
     <link
@@ -21,21 +22,117 @@
 
 <body>
 
+    <!-- Floating Sidebar Tab -->
+<button
+    id="sidebarToggle"
+    class="sidebar-toggle"
+    aria-label="Open sidebar"
+    aria-expanded="false"
+>
+    <i class="fa-solid fa-book-open"></i>
+</button>
+
+<!-- Floating Sidebar -->
+<aside id="taskflowSidebar" class="taskflow-sidebar">
+
+    <div class="sidebar-header">
+        <h2>TaskFlow</h2>
+
+        <button
+            id="sidebarClose"
+            class="sidebar-close"
+            aria-label="Close sidebar"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="sidebar-heading">TASK MANAGEMENT</p>
+
+        <a href="index.html" class="sidebar-link">
+            <i class="fa-solid fa-list-check"></i>
+            My Tasks
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="calendar">
+            <i class="fa-solid fa-calendar-days"></i>
+            Calendar
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="categories">
+            <i class="fa-solid fa-folder"></i>
+            Categories
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="important">
+            <i class="fa-solid fa-star"></i>
+            Important Tasks
+        </a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="sidebar-heading">PRODUCTIVITY</p>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="goals">
+            <i class="fa-solid fa-bullseye"></i>
+            Goals
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="focus">
+            <i class="fa-solid fa-stopwatch"></i>
+            Focus Timer
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="statistics">
+            <i class="fa-solid fa-chart-column"></i>
+            Statistics
+        </a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="sidebar-heading">ACCOUNT & PREFERENCES</p>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="profile">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="settings">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+        <a href="#" class="sidebar-link" data-sidebar-page="notifications">
+            <i class="fa-solid fa-bell"></i>
+            Notifications
+        </a>
+    </div>
+
+</aside>
+
 <!-- =========================
      TOP NAVIGATION
 ========================= -->
 
 <nav class="top-nav">
 
-    <a href="index.html">
-        <i class="fa-solid fa-house"></i>
-        Home
-    </a>
+    <div class="nav-links">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
 
-    <a href="archive.html" class="active">
-        <i class="fa-solid fa-box-archive"></i>
-        Archive
-    </a>
+        <a href="archive.html" class="active">
+            <i class="fa-solid fa-box-archive"></i>
+            Archive
+        </a>
+    </div>
+
+    <button id="logoutBtn" class="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+    </button>
 
 </nav>
 
@@ -161,6 +258,8 @@
 
 <script src="js/darkmode.js"></script>
 <script type="module" src="js/archive.js"></script>
+<script type="module" src="js/logout.js"></script>
+<script src="js/sidebar.js"></script>
 
 </body>
 </html>

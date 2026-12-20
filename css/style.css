@@ -76,61 +76,77 @@ body {
 ========================= */
 
 .top-nav {
-
     background: var(--white);
-
     width: 100%;
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 60px;
-
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
     padding: 18px;
-
-    box-shadow:
-        0 5px 20px rgba(0, 0, 0, 0.08);
-
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     position: sticky;
-
     top: 0;
-
     z-index: 100;
-
+    box-sizing: border-box;
 }
 
+/* Home + Archive */
+
+.nav-links {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
 
 .top-nav a {
-
     text-decoration: none;
-
     color: var(--gray);
-
     font-weight: 600;
-
     display: flex;
-
     align-items: center;
-
     gap: 8px;
-
     transition: 0.3s;
-
 }
 
+.top-nav a.active {
+    color: var(--purple);
+}
 
 .top-nav a:hover {
-
     color: var(--purple);
-
 }
 
 
-.top-nav .active {
+/* Logout */
 
-    color: var(--purple);
+.logout-btn {
+    grid-column: 3;
+    justify-self: end;
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
+.logout-btn:hover {
+    color: var(--red);
+}
+
+/* DARK MODE LOGOUT */
+
+body.dark .logout-btn {
+    color: var(--gray);
+}
+
+body.dark .logout-btn:hover {
+    color: var(--red);
 }
 
 
@@ -215,6 +231,16 @@ body {
 
 }
 
+.stat-card {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
 
 .stat-card:hover {
 
@@ -225,6 +251,10 @@ body {
 
 }
 
+.stat-card.selected-card {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
 
 .stat-card i {
 
@@ -852,4 +882,63 @@ body {
 
     }
 
+}
+
+/* =========================
+   TOAST NOTIFICATION
+========================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--white);
+    color: var(--black);
+    padding: 14px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    font-weight: 600;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* DARK MODE */
+
+body.dark .toast {
+    background: var(--white);
+    color: var(--black);
+}
+
+/* =========================
+   PRIORITY BADGES
+========================= */
+
+.priority-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.priority-high {
+    color: #DC2626;
+    background: #FEF2F2;
+}
+
+.priority-medium {
+    color: #D97706;
+    background: #FFFBEB;
+}
+
+.priority-low {
+    color: #16A34A;
+    background: #F0FDF4;
 }

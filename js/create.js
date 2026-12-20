@@ -1,3 +1,4 @@
+
 // =========================
 // TASKFLOW CREATE / EDIT
 // =========================
@@ -25,6 +26,10 @@ const editTask =
     JSON.parse(localStorage.getItem("editTask")) || null;
 
 
+// Prevent duplicate submit listeners
+let formListenerAttached = false;
+
+
 // =========================
 // FILL FORM WHEN EDITING
 // =========================
@@ -32,7 +37,6 @@ const editTask =
 function fillEditForm() {
 
     if (!editTask) return;
-
 
     document.getElementById("title").value =
         editTask.title || "";
@@ -43,6 +47,9 @@ function fillEditForm() {
     document.getElementById("goal").value =
         editTask.goal || "";
 
+    document.getElementById("category").value =
+        editTask.category || "School";
+
     document.getElementById("date").value =
         editTask.date || "";
 
@@ -52,6 +59,33 @@ function fillEditForm() {
     document.getElementById("priority").value =
         editTask.priority || "";
 
+    document.getElementById("important").checked =
+        editTask.important || false;
+
+}
+
+
+// =========================
+// APPLY DEFAULT TASK PRIORITY
+// =========================
+
+function applyDefaultPriority(user) {
+
+    // Don't override an existing task's priority
+    if (editTask) return;
+
+    const savedSettings = JSON.parse(
+        localStorage.getItem(`taskflowSettings_${user.uid}`)
+    ) || {};
+
+    const priorityInput =
+        document.getElementById("priority");
+
+    if (savedSettings.defaultPriority) {
+        priorityInput.value =
+            savedSettings.defaultPriority;
+    }
+
 }
 
 
@@ -59,36 +93,59 @@ function fillEditForm() {
 // LOCAL STORAGE
 // =========================
 
-function saveLocalTask(task) {
-
-    const user = auth.currentUser;
+function saveLocalTask(task, user) {
 
     if (!user) return;
-
 
     const storageKey =
         `tasks_${user.uid}`;
 
+    let tasks = [];
 
-    let tasks =
-        JSON.parse(
+    try {
+
+        tasks = JSON.parse(
             localStorage.getItem(storageKey)
         ) || [];
+
+        if (!Array.isArray(tasks)) {
+            tasks = [];
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Could not read local tasks:",
+            error
+        );
+
+        tasks = [];
+
+    }
 
 
     if (editTask) {
 
-        tasks = tasks.map(oldTask => {
+        const taskExists = tasks.some(
+            oldTask => oldTask.id === task.id
+        );
 
-            if (oldTask.id === task.id) {
+        if (taskExists) {
 
-                return task;
+            tasks = tasks.map(oldTask => {
 
-            }
+                return oldTask.id === task.id
+                    ? task
+                    : oldTask;
 
-            return oldTask;
+            });
 
-        });
+        } else {
+
+            // Add it if it is missing from local storage
+            tasks.push(task);
+
+        }
 
     } else {
 
@@ -113,6 +170,7 @@ async function saveTask(user) {
 
     const task = {
 
+        // Preserve the original ID when editing
         id: editTask
             ? editTask.id
             : String(Date.now()),
@@ -134,6 +192,12 @@ async function saveTask(user) {
 
         priority:
             document.getElementById("priority").value,
+
+        category:
+            document.getElementById("category").value,
+
+        important:
+            document.getElementById("important").checked,
 
         completed:
             editTask
@@ -161,7 +225,17 @@ async function saveTask(user) {
 
         // Also save a local copy
 
-        saveLocalTask(task);
+        saveLocalTask(task, user);
+
+
+        // Save success message
+
+        localStorage.setItem(
+            "taskToast",
+            editTask
+                ? "✅ Task updated successfully"
+                : "✅ Task created successfully"
+        );
 
 
         // Remove edit mode
@@ -171,8 +245,7 @@ async function saveTask(user) {
 
         // Return home
 
-        window.location.href =
-            "index.html";
+        window.location.href = "index.html";
 
 
     } catch (error) {
@@ -183,24 +256,28 @@ async function saveTask(user) {
         );
 
 
-        // If there is no internet,
-        // save locally instead
+        // Save locally if Firestore is unavailable
 
-        saveLocalTask(task);
+        saveLocalTask(task, user);
 
 
-        localStorage.removeItem(
-            "editTask"
+        localStorage.removeItem("editTask");
+
+
+        localStorage.setItem(
+            "taskToast",
+            editTask
+                ? "✅ Task updated locally"
+                : "✅ Task created locally"
         );
 
 
         alert(
-            "No internet connection. Your task was saved on this device and will be synced later."
+            "Your task was saved on this device. It will need to sync with Firebase when your connection is available."
         );
 
 
-        window.location.href =
-            "index.html";
+        window.location.href = "index.html";
 
     }
 
@@ -217,8 +294,7 @@ onAuthStateChanged(
 
         if (!user) {
 
-            window.location.href =
-                "login.html";
+            window.location.href = "login.html";
 
             return;
 
@@ -229,8 +305,7 @@ onAuthStateChanged(
 
         if (!user.emailVerified) {
 
-            window.location.href =
-                "login.html";
+            window.location.href = "login.html";
 
             return;
 
@@ -239,22 +314,46 @@ onAuthStateChanged(
 
         fillEditForm();
 
+        applyDefaultPriority(user);
+
 
         // =========================
         // FORM SUBMIT
         // =========================
 
-        taskForm.addEventListener(
-            "submit",
-            async function(event) {
+        if (!formListenerAttached) {
 
-                event.preventDefault();
+            formListenerAttached = true;
 
+            taskForm.addEventListener(
+                "submit",
+                async function(event) {
 
-                await saveTask(user);
+                    event.preventDefault();
 
-            }
-        );
+                    const titleInput =
+                        document.getElementById("title");
+
+                    if (!titleInput.value.trim()) {
+
+                        titleInput.setCustomValidity(
+                            "Please enter a task title."
+                        );
+
+                        titleInput.reportValidity();
+
+                        return;
+
+                    }
+
+                    titleInput.setCustomValidity("");
+
+                    await saveTask(user);
+
+                }
+            );
+
+        }
 
     }
 );

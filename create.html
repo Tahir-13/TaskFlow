@@ -25,10 +25,11 @@
                 <div class="input-group">
                     <label>Task Title</label>
                     <input
-                        type="text"
-                        id="title"
-                        placeholder="Enter task title"
-                        required>
+    type="text"
+    id="title"
+    placeholder="Enter task title"
+    required
+    minlength="1">
                 </div>
 
                 <div class="input-group">
@@ -46,6 +47,28 @@
                         id="goal"
                         placeholder="What do you want to achieve?">
                 </div>
+
+                <div class="input-group">
+    <label>Category</label>
+    <select id="category">
+        <option value="School">📚 School</option>
+        <option value="Coding">💻 Coding</option>
+        <option value="Personal">🏠 Personal</option>
+        <option value="Projects">🎯 Projects</option>
+        <option value="Exercise">🏃 Exercise</option>
+        <option value="Meditation">🧘 Meditation</option>
+        <option value="Study / Research">🔬 Study / Research</option>
+        <option value="General">📌 General</option>
+    </select>
+</div>
+
+<div class="input-group">
+    <label>
+        <input type="checkbox" id="important">
+        ⭐ Mark as Important
+    </label>
+</div>
+
 
                 <div class="row">
 

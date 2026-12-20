@@ -253,6 +253,7 @@ if (loginForm) {
 
                 await user.reload();
 
+console.log("EMAIL VERIFIED:", user.emailVerified);
 
                 // Block unverified users
 
